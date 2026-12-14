@@ -1,0 +1,479 @@
+{
+  "info": {
+    "name": "TASKFLOW API - Zorunlu CRUD ve Body Testleri",
+    "description": "TASKFLOW Görev ve Proje Yönetim Sistemi REST API CRUD, JSON Body ve hata yönetimi test koleksiyonu.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "createdTaskId",
+      "value": "4"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. API Bilgi (Health Check)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('API bilgisi ve success=true dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.name).to.eql('TASKFLOW API');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "1. Görev Ekleme (POST /tasks - Tam Body)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 201 Created olmalı', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Oluşturulan görev ID ve gönderilen body alanlarını içermeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data.id).to.be.a('number');",
+              "  pm.expect(json.data.title).to.eql('API Dokümantasyonunu Hazırla');",
+              "  pm.collectionVariables.set('createdTaskId', String(json.data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"API Dokümantasyonunu Hazırla\",\n  \"description\": \"Tüm CRUD endpointleri için örnek request ve response ekle.\",\n  \"status\": \"pending\",\n  \"priority\": \"high\",\n  \"assignee\": \"musa\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "2. Görev Listeleme (GET /tasks)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Görev listesi ve doğru count dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data).to.be.an('array');",
+              "  pm.expect(json.count).to.eql(json.data.length);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "3. Görev Detayı (GET /tasks/1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('ID 1 olan görev dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data.id).to.eql(1);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. Görev Güncelleme (PUT /tasks/1 - Kısmi Body)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Görev durumu ve önceliği güncellenmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data.status).to.eql('completed');",
+              "  pm.expect(json.data.priority).to.eql('medium');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\",\n  \"priority\": \"medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "5. Görev Güncelleme (PATCH /tasks/{{createdTaskId}} - Tek Alan Body)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Yalnızca status alanı güncellenmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data.status).to.eql('in-progress');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in-progress\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks/{{createdTaskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "{{createdTaskId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Görev Silme (DELETE /tasks/{{createdTaskId}})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 200 OK olmalı', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Silinen görev bilgisi dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(true);",
+              "  pm.expect(json.data).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks/{{createdTaskId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "{{createdTaskId}}"]
+        }
+      }
+    },
+    {
+      "name": "7. Body Testi - Sadece Zorunlu Alan (POST /tasks)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Durum kodu 201 Created olmalı', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Varsayılan status, priority ve assignee atanmalı', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.data.status).to.eql('pending');",
+              "  pm.expect(json.data.priority).to.eql('medium');",
+              "  pm.expect(json.data.assignee).to.eql(null);",
+              "  pm.collectionVariables.set('createdTaskId', String(json.data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Sadece Başlıklı Test Görevi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "8. Body Hata Testi - Eksik Başlık (POST /tasks -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Başlık eksikse 400 Bad Request dönmeli', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('success=false dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Başlık alanı olmadan gönderilen test isteği\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "9. Body Hata Testi - Boş Güncelleme Gövdesi (PUT /tasks/1 -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Boş gövde ile güncellemede 400 Bad Request dönmeli', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('success=false dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "1"]
+        }
+      }
+    },
+    {
+      "name": "10. Body Hata Testi - Geçersiz JSON Formatı (POST /tasks -> 400)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Bozuk JSON formatında 400 Bad Request dönmeli', function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "pm.test('success=false dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Hatalı JSON testi\",\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/tasks",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks"]
+        }
+      }
+    },
+    {
+      "name": "11. Hata Testi - Olmayan Görev (GET /tasks/999 -> 404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Olmayan görevde 404 Not Found dönmeli', function () {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "pm.test('success=false dönmeli', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/tasks/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["tasks", "999"]
+        }
+      }
+    }
+  ]
+}
