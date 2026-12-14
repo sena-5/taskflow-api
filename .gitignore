@@ -1,0 +1,11 @@
+node_modules/
+logs/*.log
+.env
+.postman/
+postman/collections/
+postman/documents/
+postman/environments/
+postman/flows/
+postman/globals/
+postman/mocks/
+postman/specs/
