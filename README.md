@@ -117,22 +117,6 @@ $env:PORT=4000; npm start
 
 ---
 
-## Test Etme
-
-### 1. Postman ile Test
-
-`postman/TaskFlow.postman_collection.json` dosyasını Postman içerisine **Import** ederek hazır CRUD, JSON Body ve hata doğrulama isteklerini çalıştırabilirsiniz. Test ekran görüntülerini `screenshots/` klasörüne ekleyebilirsiniz.
-
-### 2. Otomatik API Testleri
-
-Node.js'in yerleşik test çalıştırıcısı ile tüm CRUD, hata (`400`/`404`) ve logger testlerini çalıştırmak için:
-
-```bash
-npm test
-```
-
----
-
 ## Teslimat Belgeleri
 
 - **Proje Tanıtım Dokümanı:** [docs/PROJE_TANITIM.md](docs/PROJE_TANITIM.md)
