@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Backend API Altyapısını Kur",
+    "description": "Node.js ve Express.js kullanarak temel proje iskeletini ve routing yapısını oluştur.",
+    "status": "completed",
+    "priority": "high",
+    "assignee": "musa",
+    "createdAt": "2026-12-14T09:00:00.000Z",
+    "updatedAt": "2026-12-14T11:30:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Logger Middleware Geliştir",
+    "description": "Tüm API isteklerini method, endpoint ve zaman damgası ile konsola ve log dosyasına kaydet.",
+    "status": "in-progress",
+    "priority": "medium",
+    "assignee": "ayse",
+    "createdAt": "2026-12-14T10:15:00.000Z",
+    "updatedAt": "2026-12-14T12:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "Postman CRUD Testlerini Hazırla",
+    "description": "Ekleme, listeleme, detay, güncelleme ve silme uçlarını Postman üzerinden test et.",
+    "status": "pending",
+    "priority": "low",
+    "assignee": "mehmet",
+    "createdAt": "2026-12-14T11:00:00.000Z",
+    "updatedAt": "2026-12-14T11:00:00.000Z"
+  }
+]
